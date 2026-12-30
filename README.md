@@ -1,10 +1,14 @@
 # BMW Sport Core xDrive for CIC
 
+![BMW Sport Core xDrive](screenshots/showcase.png)
+
 English · [Русский](README.ru.md)
 
-**Sport 0.5.11.0 · xDrive 0.8.4**
+**Sport 0.5.12.0 · xDrive 0.8.5**
 
-[Download the USB package](BMW-Smart-Core-Stage-14-E-USB.zip) · [SHA-256 checksum](SHA256SUMS.txt)
+**Users are responsible for all actions involving their vehicle.**
+
+[Download the USB package](https://github.com/trayracord1-dotcom/BMW-Sport-Core-xDrive/releases/download/v0.5.12.0/BMW-Smart-Core-Stage-14-EF-USB.zip) · [SHA-256 checksum](https://github.com/trayracord1-dotcom/BMW-Sport-Core-xDrive/releases/download/v0.5.12.0/SHA256SUMS.txt)
 
 Sport Displays shows engine speed, estimated power, engine torque, coolant temperature and boost pressure. xDrive Monitor shows the requested and reported transfer case clutch locking torque in Nm. Both apps share a diagnostic service.
 
@@ -19,9 +23,9 @@ The controller's identification response determines which profile the apps use. 
 | N47 | D70N47A0, D70N47B0, D71N47A0, D71N47B0, D71N47C0, D71N47D0, D72N47B0, D73N47A0 | RPM, torque, coolant temperature, absolute intake pressure and atmospheric pressure |
 | N57 | D73N57B0, D73N57C0, D73N57D0 | RPM, torque, coolant temperature, absolute intake pressure and atmospheric pressure |
 
-The profile catalog lists these controllers for E46, E53, E60, E65, E71, E83, E84, E87 and E90. Check the controller fitted to your car. Automatic polling covers the profiles listed above. Petrol DME units and additional DDE, EGS and VTG variants require separate validation.
+Windows tests covered 69 petrol DME identities across the E and F series. Depending on the controller, the direct 22 40 00 read supplies RPM, coolant temperature and engine torque. MSD80 and MEVD172 provide all three. Compatibility depends on the controller and firmware. Installation requires CIC with CFW.
 
-Transmission fluid temperature and the torque converter indicator require a matching GS19D transmission controller. Transfer case readings require a matching VGSG90 profile. A dash indicates an unavailable reading. On N47 and N57 engines, the oil level signal is excluded from the temperature display.
+VGSG90, VGSG70 and LMV_01 provide requested and reported clutch locking torque. For LMV_01, both values must pass their respective quality checks. Transmission fluid temperature and the torque converter indicator require GS19D 0204/534C. A dash indicates missing data. Engine oil temperature is available only on the DDE6 profiles listed above. Oil level is excluded.
 
 ## Reading the gauges
 
@@ -33,19 +37,19 @@ When the transfer case input torque cannot be estimated reliably, the display de
 
 These Windows screenshots use simulated values. Each theme is available in both display sizes.
 
-![M Blue](m-blue-1280.png)
+![M Blue](screenshots/m-blue-1280.png)
 
-![xDrive Monitor](xdrive-1280.png)
+![xDrive Monitor](screenshots/xdrive-1280.png)
 
 | Theme | 1280×480 | 800×480 |
 |---|---|---|
-| Classic | [View](classic-1280.png) | [View](classic-800.png) |
-| OEM Sport | [View](oem-sport-1280.png) | [View](oem-sport-800.png) |
-| OEM Flat | [View](oem-flat-1280.png) | [View](oem-flat-800.png) |
-| M Digital | [View](m-digital-1280.png) | [View](m-digital-800.png) |
-| M Analog | [View](m-analog-1280.png) | [View](m-analog-800.png) |
-| M Blue | [View](m-blue-1280.png) | [View](m-blue-800.png) |
-| xDrive | [View](xdrive-1280.png) | [View](xdrive-800.png) |
+| Classic | [View](screenshots/classic-1280.png) | [View](screenshots/classic-800.png) |
+| OEM Sport | [View](screenshots/oem-sport-1280.png) | [View](screenshots/oem-sport-800.png) |
+| OEM Flat | [View](screenshots/oem-flat-1280.png) | [View](screenshots/oem-flat-800.png) |
+| M Digital | [View](screenshots/m-digital-1280.png) | [View](screenshots/m-digital-800.png) |
+| M Analog | [View](screenshots/m-analog-1280.png) | [View](screenshots/m-analog-800.png) |
+| M Blue | [View](screenshots/m-blue-1280.png) | [View](screenshots/m-blue-800.png) |
+| xDrive | [View](screenshots/xdrive-1280.png) | [View](screenshots/xdrive-800.png) |
 
 ## Installation and verification
 

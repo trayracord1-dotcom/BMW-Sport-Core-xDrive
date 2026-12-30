@@ -1,8 +1,14 @@
 # BMW Sport Core xDrive для CIC
 
-**Sport 0.5.11.0 · xDrive 0.8.4**
+[English](README.md) · Русский
 
-[Скачать USB-пакет](BMW-Smart-Core-Stage-14-E-USB.zip) · [SHA-256](SHA256SUMS.txt)
+![BMW Sport Core xDrive](screenshots/showcase.png)
+
+**Sport 0.5.12.0 · xDrive 0.8.5**
+
+**Пользователь несёт ответственность за любые действия с автомобилем.**
+
+[Скачать USB-пакет](https://github.com/trayracord1-dotcom/BMW-Sport-Core-xDrive/releases/download/v0.5.12.0/BMW-Smart-Core-Stage-14-EF-USB.zip) · [SHA-256](https://github.com/trayracord1-dotcom/BMW-Sport-Core-xDrive/releases/download/v0.5.12.0/SHA256SUMS.txt)
 
 Распакуйте ZIP в корень USB-накопителя с сохранением структуры каталога `plugins/`. Установите обе программы через менеджер CFW.
 
@@ -19,9 +25,9 @@ Sport Displays показывает обороты, расчётную мощн�
 | N47 | D70N47A0, D70N47B0, D71N47A0, D71N47B0, D71N47C0, D71N47D0, D72N47B0, D73N47A0 | Обороты, момент, охлаждающая жидкость и оба давления |
 | N57 | D73N57B0, D73N57C0, D73N57D0 | Обороты, момент, охлаждающая жидкость и оба давления |
 
-В каталоге эти профили встречаются у E46, E53, E60, E65, E71, E83, E84, E87 и E90. Это ориентир для проверки блока. Для бензиновых DME, других вариантов DDE, EGS и VTG нужна отдельная проверка. Встроенный каталог содержит и другие записи, но автоматический опрос ограничен перечисленными профилями.
+Для бензиновых DME серий E и F проверены 69 сочетаний идентификаторов. В зависимости от профиля доступны обороты, температура охлаждающей жидкости и момент двигателя. Например, MSD80 и MEVD172 передают все три показателя. Приложение использует только прямое чтение 22 40 00. Поддержка зависит от блока и версии ПО. Для установки нужен CIC с CFW.
 
-Температура АКПП и индикатор гидротрансформатора зависят от отдельной идентификации GS19D. Данные раздатки доступны при совпадении профиля VGSG90. Недоступные числовые показатели отображаются прочерком. На N47 и N57 уровень масла не используется вместо температуры.
+Раздатки VGSG90, VGSG70 и LMV_01 передают заданный и текущий момент блокировки муфты. Для LMV_01 проверяются признаки качества обоих значений. Температура АКПП и индикатор гидротрансформатора доступны только для GS19D 0204/534C. При отсутствии данных выводится прочерк. Температура масла двигателя доступна только для перечисленных DDE6. Уровень масла исключён.
 
 ## Что означают показания
 
@@ -31,19 +37,19 @@ Sport Displays показывает обороты, расчётную мощн�
 
 Снимки сделаны на Windows с синтетическими значениями. Цвета, шкалы и подписи показаны для двух размеров экрана.
 
-![M Blue](m-blue-1280.png)
+![M Blue](screenshots/m-blue-1280.png)
 
-![xDrive Monitor](xdrive-1280.png)
+![xDrive Monitor](screenshots/xdrive-1280.png)
 
 | Тема | 1280×480 | 800×480 |
 |---|---|---|
-| Classic | [Снимок](classic-1280.png) | [Снимок](classic-800.png) |
-| OEM Sport | [Снимок](oem-sport-1280.png) | [Снимок](oem-sport-800.png) |
-| OEM Flat | [Снимок](oem-flat-1280.png) | [Снимок](oem-flat-800.png) |
-| M Digital | [Снимок](m-digital-1280.png) | [Снимок](m-digital-800.png) |
-| M Analog | [Снимок](m-analog-1280.png) | [Снимок](m-analog-800.png) |
-| M Blue | [Снимок](m-blue-1280.png) | [Снимок](m-blue-800.png) |
-| xDrive | [Снимок](xdrive-1280.png) | [Снимок](xdrive-800.png) |
+| Classic | [Снимок](screenshots/classic-1280.png) | [Снимок](screenshots/classic-800.png) |
+| OEM Sport | [Снимок](screenshots/oem-sport-1280.png) | [Снимок](screenshots/oem-sport-800.png) |
+| OEM Flat | [Снимок](screenshots/oem-flat-1280.png) | [Снимок](screenshots/oem-flat-800.png) |
+| M Digital | [Снимок](screenshots/m-digital-1280.png) | [Снимок](screenshots/m-digital-800.png) |
+| M Analog | [Снимок](screenshots/m-analog-1280.png) | [Снимок](screenshots/m-analog-800.png) |
+| M Blue | [Снимок](screenshots/m-blue-1280.png) | [Снимок](screenshots/m-blue-800.png) |
+| xDrive | [Снимок](screenshots/xdrive-1280.png) | [Снимок](screenshots/xdrive-800.png) |
 
 ## Установка и проверка
 
