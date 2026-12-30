@@ -1,58 +1,63 @@
-# BMW Sport Core xDrive для CIC
+# BMW Sport Core xDrive for CIC
+
+English · [Русский](README.ru.md)
 
 **Sport 0.5.11.0 · xDrive 0.8.4**
 
-[Скачать USB-пакет](BMW-Smart-Core-Stage-14-E-USB.zip) · [SHA-256](SHA256SUMS.txt)
+[Download the USB package](BMW-Smart-Core-Stage-14-E-USB.zip) · [SHA-256 checksum](SHA256SUMS.txt)
 
-Распакуйте ZIP в корень USB-накопителя с сохранением структуры каталога `plugins/`. Установите обе программы через менеджер CFW.
+Sport Displays shows engine speed, estimated power, engine torque, coolant temperature and boost pressure. xDrive Monitor shows the requested and reported transfer case clutch locking torque in Nm. Both apps share a diagnostic service.
 
-Sport Displays показывает обороты, расчётную мощность, момент двигателя, температуру охлаждающей жидкости и наддув. xDrive Monitor показывает запрос и установленный момент блокировки муфты раздатки в Н·м. Оба приложения используют общий диагностический сервис.
+## Compatibility
 
-## Совместимость
+The controller's identification response determines which profile the apps use. Cars with the same chassis code can have different engines, transmissions and transfer cases. Windows tests covered 21 DDE profiles and 59 combinations of controller variant and diagnostic index using simulated replies. An unrecognized index disables polling for that profile.
 
-Поддержка определяется по фактическому ответу блока управления. Один кузов BMW может комплектоваться разными двигателями, коробками и раздаточными коробками. В этой версии проверены 21 профиль DDE и 59 сочетаний варианта и индекса на Windows с синтетическими ответами. Для неизвестного индекса чтения по профилю не запускаются.
-
-| Двигатели | Профили | Дополнительные показания |
+| Engines | DDE profiles | Available engine data |
 |---|---|---|
-| M47, M57 | D50M47B1, D50M57B1, D50M57E0, D50M57E1 | Обороты, момент, охлаждающая жидкость, абсолютное и атмосферное давление |
-| M47, M57, M67 | D60M47A0, D60M57A0, D60M57D0, D62M57A0, D62M57B0, D63MM670 | Те же показатели и температура масла. UBATT только у D62M57A0 |
-| N47 | D70N47A0, D70N47B0, D71N47A0, D71N47B0, D71N47C0, D71N47D0, D72N47B0, D73N47A0 | Обороты, момент, охлаждающая жидкость и оба давления |
-| N57 | D73N57B0, D73N57C0, D73N57D0 | Обороты, момент, охлаждающая жидкость и оба давления |
+| M47, M57 | D50M47B1, D50M57B1, D50M57E0, D50M57E1 | RPM, torque, coolant temperature, absolute intake pressure and atmospheric pressure |
+| M47, M57, M67 | D60M47A0, D60M57A0, D60M57D0, D62M57A0, D62M57B0, D63MM670 | All of the above plus oil temperature. UBATT is available only on D62M57A0 |
+| N47 | D70N47A0, D70N47B0, D71N47A0, D71N47B0, D71N47C0, D71N47D0, D72N47B0, D73N47A0 | RPM, torque, coolant temperature, absolute intake pressure and atmospheric pressure |
+| N57 | D73N57B0, D73N57C0, D73N57D0 | RPM, torque, coolant temperature, absolute intake pressure and atmospheric pressure |
 
-В каталоге эти профили встречаются у E46, E53, E60, E65, E71, E83, E84, E87 и E90. Это ориентир для проверки блока. Для бензиновых DME, других вариантов DDE, EGS и VTG нужна отдельная проверка. Встроенный каталог содержит и другие записи, но автоматический опрос ограничен перечисленными профилями.
+The profile catalog lists these controllers for E46, E53, E60, E65, E71, E83, E84, E87 and E90. Check the controller fitted to your car. Automatic polling covers the profiles listed above. Petrol DME units and additional DDE, EGS and VTG variants require separate validation.
 
-Температура АКПП и индикатор гидротрансформатора зависят от отдельной идентификации GS19D. Данные раздатки доступны при совпадении профиля VGSG90. Недоступные числовые показатели отображаются прочерком. На N47 и N57 уровень масла не используется вместо температуры.
+Transmission fluid temperature and the torque converter indicator require a matching GS19D transmission controller. Transfer case readings require a matching VGSG90 profile. A dash indicates an unavailable reading. On N47 and N57 engines, the oil level signal is excluded from the temperature display.
 
-## Что означают показания
+## Reading the gauges
 
-Мощность вычисляется из оборотов и момента двигателя. Наддув рассчитывается как разность абсолютного и атмосферного давления. Напряжение UBATT показывает питание DDE. При отсутствии пригодной оценки входного момента раздатки экран показывает FRONT 50% и 50% REAR. Это резервная пара. Показания муфты сами по себе не позволяют определить фактический момент на каждом кардане.
+Power is calculated from engine speed and torque. Boost is the difference between absolute intake pressure and atmospheric pressure. UBATT shows the supply voltage at the DDE.
 
-## Экраны
+When the transfer case input torque cannot be estimated reliably, the display defaults to **FRONT 50% / 50% REAR**. Clutch readings alone cannot establish the torque delivered to each driveshaft.
 
-Снимки сделаны на Windows с синтетическими значениями. Цвета, шкалы и подписи показаны для двух размеров экрана.
+## Screenshots
+
+These Windows screenshots use simulated values. Each theme is available in both display sizes.
 
 ![M Blue](m-blue-1280.png)
 
 ![xDrive Monitor](xdrive-1280.png)
 
-| Тема | 1280×480 | 800×480 |
+| Theme | 1280×480 | 800×480 |
 |---|---|---|
-| Classic | [Снимок](classic-1280.png) | [Снимок](classic-800.png) |
-| OEM Sport | [Снимок](oem-sport-1280.png) | [Снимок](oem-sport-800.png) |
-| OEM Flat | [Снимок](oem-flat-1280.png) | [Снимок](oem-flat-800.png) |
-| M Digital | [Снимок](m-digital-1280.png) | [Снимок](m-digital-800.png) |
-| M Analog | [Снимок](m-analog-1280.png) | [Снимок](m-analog-800.png) |
-| M Blue | [Снимок](m-blue-1280.png) | [Снимок](m-blue-800.png) |
-| xDrive | [Снимок](xdrive-1280.png) | [Снимок](xdrive-800.png) |
+| Classic | [View](classic-1280.png) | [View](classic-800.png) |
+| OEM Sport | [View](oem-sport-1280.png) | [View](oem-sport-800.png) |
+| OEM Flat | [View](oem-flat-1280.png) | [View](oem-flat-800.png) |
+| M Digital | [View](m-digital-1280.png) | [View](m-digital-800.png) |
+| M Analog | [View](m-analog-1280.png) | [View](m-analog-800.png) |
+| M Blue | [View](m-blue-1280.png) | [View](m-blue-800.png) |
+| xDrive | [View](xdrive-1280.png) | [View](xdrive-800.png) |
 
-## Установка и проверка
+## Installation and verification
 
-Требуется CIC с CFW. Для обновления завершите оба приложения, сохраните предыдущий комплект и установите сначала Sport, затем xDrive из одной версии. Перезапустите CIC после обновления обоих приложений. Для отката восстановите обе программы из предыдущего комплекта в том же порядке.
+1. Use a CIC system with CFW. Extract the ZIP to the root of the USB drive, preserving the `plugins/` directory structure.
+2. Close both apps and keep the previous package for rollback. In the CFW manager, install Sport first and then xDrive from the same package. Restart CIC after both installations.
+3. In **Vehicle Information**, open Sport Displays and select the first entry to start the gauges. For xDrive, open xDrive Live and select **Clutch gauges**.
+4. With the vehicle stationary, check the readings, confirm that Back exits the display and watch for communication errors. End the session if the connection becomes unstable.
 
-В меню «Инфо об автомобиле» выберите Sport Displays и первую строку запуска. Для xDrive откройте xDrive Live и выберите Clutch gauges. При первом запуске на стоянке проверьте соответствие показаний, выход по Back и отсутствие ошибок связи. При нестабильной работе завершите сеанс.
+To roll back, reinstall both apps from the previous package in the same order and restart CIC.
 
-## Статус и лицензия
+## Testing and license
 
-Расширенный набор профилей проверен на Windows. Сборка QNX для SH4 прошла. Проверены пять ELF, 14 растров, состав и контрольные суммы USB. Проверка расширенного набора на CIC ещё предстоит. Результаты прежнего выпуска относятся к исходному профилю D62M57A0.
+The expanded profile set passed Windows tests. The QNX build for SH4 succeeded. All five ELF files, 14 graphics assets and the USB package contents and checksums were verified. **The expanded profiles still await in-car CIC testing.** Previous vehicle results apply to the original D62M57A0 profile.
 
-Исходный N57 Monitor распространяется на условиях PolyForm Noncommercial 1.0.0. [Лицензия](LICENSE.md) · [Уведомления](NOTICE.md)
+The original N57 Monitor is distributed under the PolyForm Noncommercial License 1.0.0. [License](LICENSE.md) · [Notices](NOTICE.md)
